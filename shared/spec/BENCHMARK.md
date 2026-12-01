@@ -68,11 +68,13 @@ serial `c0 + i * ((c1 - c0) / 63)`, where `c0..c1` is the patro coverage (PATRO 
 Each port writes `docs/benchmarks.md` with: the machine table above, the toolchain and library
 versions, the exact command, and one table:
 
-| ID | This port ns/op | bytes/op | Competitor A ns/op | agrees | ... | C# NepDate ns/op (from the hub) |
-|---|---|---|---|---|---|---|
+| ID | This port ns/op | bytes/op | Competitor A ns/op | agrees | ... |
+|---|---|---|---|---|---|
 
-The C# column is the **.NET 10** column of the hub's `docs/benchmarks/dotnet.md`, measured
-on the same machine with BenchmarkDotNet and the NepDate version pinned in `tools/dotnet-bench`.
+A port's report carries no C# NepDate numbers, version or date. C# NepDate is measured in the hub
+only (`docs/benchmarks/dotnet.md`, .NET 10, same machine, BenchmarkDotNet, the NepDate version
+pinned in `tools/dotnet-bench`), and the hub's performance page sets every port beside it, so a new
+C# release changes the hub alone.
 Research on why C# NepDate is fast and where it allocates: `docs/research/dotnet-internals.md`.
 
 ## 6. Targets
@@ -80,12 +82,15 @@ Research on why C# NepDate is fast and where it allocates: `docs/research/dotnet
 | Port | Target for B1, B2, B7 |
 |---|---|
 | Rust, C++ | faster than C# NepDate, zero bytes allocated |
-| Go, Swift, Kotlin | within 1.5× of C# NepDate, zero bytes allocated per operation where the language allows (Kotlin: the date object itself only) |
+| Go, Swift, Kotlin, Java | within 1.5× of C# NepDate, zero bytes allocated per operation where the language allows (Kotlin and Java: the date object itself only) |
 | TypeScript | within 3× of C# NepDate |
 | Python | the fastest pure-Python option among its competitors |
+| Ruby | every operation within 1.5× of the Python port, without YJIT |
+| C, Dart, PHP, Zig | no fixed target: the numbers are reported beside C# NepDate and the selected competitors |
 
-A port that misses its target reports the numbers to the maintainer before release; it doesn't drop
-features to get there.
+The hub checks the targets against C# NepDate on its performance page, from the ports' numbers and
+the hub's C# run. A port that misses its target reports the numbers to the maintainer before release;
+it doesn't drop features to get there.
 
 ## 7. Choosing competitors
 
@@ -97,8 +102,9 @@ language, including languages added after this section was written.
 
 Search the language's main package registry and GitHub for every library that converts between
 Bikram Sambat and Gregorian dates. The registries are nuget.org, crates.io, pkg.go.dev, npm, PyPI,
-Packagist, Swift Package Index, Maven Central, vcpkg and Conan. Leave out the NepDate family itself,
-and forks or copies of another candidate.
+Packagist, Swift Package Index, Maven Central, pub.dev, RubyGems, vcpkg and Conan. Zig has no
+registry, so its search is GitHub alone. Leave out the NepDate family itself, and forks or copies
+of another candidate.
 
 ### Usage
 
@@ -116,7 +122,10 @@ Each ecosystem exposes a different measure, so each has its own minimum. The min
 | Go | "Imported by" on pkg.go.dev | 3 importing packages |
 | Maven | dependents on deps.dev | 1 dependent |
 | Swift | GitHub stars and dependents, and whether the package is in the Swift Package Index | 10 stars, or listed in the Swift Package Index |
+| pub.dev | downloads in the last 30 days from the package score | 1,000 |
+| RubyGems | total downloads | 10,000 |
 | C, C++ | GitHub stars and dependents, and whether the library is in vcpkg or Conan | 25 stars, or a vcpkg or Conan port |
+| Zig | GitHub stars and dependents | 25 stars |
 
 ### Maturity bar
 
