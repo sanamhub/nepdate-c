@@ -1,7 +1,7 @@
 # API
 
 The public surface of `nepdate-c`. The core is declared in `<nepdate.h>` and the patro library in
-`<nepdate_patro.h>`; nothing else is exported (ADR-0002). The API-surface gate compares each shared
+`<nepdate_patro.h>`; nothing else is exported. The API-surface gate compares each shared
 library's export table with the functions on this page.
 
 The groups below follow the canonical inventory in the hub's `spec/API.md`, so a member of the C#
@@ -42,7 +42,7 @@ No function allocates, keeps state or reads the clock, so every function is thre
 that needs the current day takes the instant and the UTC offset from the caller.
 
 The supported range is BS 1901-01-01 to 2199-12-30, which is AD 1844-04-11 to 2143-04-15
-(`shared/spec/ALGORITHM.md`).
+([ALGORITHM.md](https://github.com/sanamhub/nepdate/blob/main/spec/ALGORITHM.md)).
 
 ## Types
 
@@ -136,7 +136,7 @@ typedef struct nepdate_range_day_cursor {
 
 `nepdate_date` is a 4-byte value passed by value. Its only field, `value`, is reserved: do not read
 or write it, and do not build a date from it. It holds 1 plus the number of days since BS
-1901-01-01 (ADR-0006), so a zero-initialised `nepdate_date` is not a date and every function
+1901-01-01, so a zero-initialised `nepdate_date` is not a date and every function
 rejects it with `NEPDATE_E_INVALID_DATE`. Every function that takes a `nepdate_date` accepts any
 bit pattern without undefined behaviour. There is therefore no separate "is default" test: the
 zero value is simply invalid.
@@ -148,7 +148,7 @@ initialiser.
 `nepdate_ymd` holds a year, a month (1 to 12) and a day, in either calendar. `nepdate_text` holds a
 piece of text and its length, so a caller can pass a set of bytes as one value.
 `nepdate_month` numbers the BS months 1 to 12 with Baishakh first. `nepdate_weekday` numbers the
-days 0 to 6 with Sunday first (`shared/spec/ALGORITHM.md` section 7). `nepdate_quarter` numbers the
+days 0 to 6 with Sunday first ([ALGORITHM.md](https://github.com/sanamhub/nepdate/blob/main/spec/ALGORITHM.md) section 7). `nepdate_quarter` numbers the
 fiscal quarters, `nepdate_overflow` chooses what month arithmetic does with a day the target month
 does not have, and `nepdate_lang` selects English or Nepali text.
 
@@ -260,7 +260,7 @@ if (nepdate_from_ad(2024, 7, 30, &date) == NEPDATE_OK &&
 `nepdate_day_of_year` is the 1-based ordinal in the BS year, 1 to 367, not in the Gregorian year.
 `nepdate_month_length` is 29 to 32. `nepdate_year_length` is 364 to 367, the sum of the twelve
 month lengths of the BS year: it replaces the C# `IsLeapYear`, which follows the Gregorian year and
-changes in the middle of a BS year (`shared/spec/PARITY.md`, D-12).
+changes in the middle of a BS year ([PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md)).
 `nepdate_first_day_of_month` and `nepdate_last_day_of_month` return dates in the same BS month.
 
 ```c
@@ -327,7 +327,7 @@ text is truncated and NUL-terminated when `size` is too small, `size` 0 or a `NU
 nothing, and a date no function made returns 0 and writes nothing. The digits are ASCII even when
 the rest of the program formats Nepali text; the interchange form is one string in every language.
 C# reaches the same text through a string format or a JSON converter; C uses this pair, with
-`nepdate_parse` for the read direction (`shared/spec/PARITY.md`, D-11).
+`nepdate_parse` for the read direction ([PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md)).
 
 ```c
 nepdate_date date;
@@ -437,7 +437,7 @@ nepdate_status nepdate_diff(nepdate_date a, nepdate_date b, nepdate_date_diff *o
 for the day: `NEPDATE_CLAMP` uses its last day (the C# `AddMonths(n)` default) and
 `NEPDATE_OVERFLOW` carries the extra days into the next month. Any `int32_t` amount is accepted.
 C# takes a `double` for days and months; here both are integers, because a fraction of a day or a
-month has no single meaning (`shared/spec/PARITY.md`, D-02 and D-03).
+month has no single meaning ([PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md)).
 
 ```c
 nepdate_date date;
@@ -449,12 +449,12 @@ if (nepdate_from_bs(2081, 4, 32, &date) == NEPDATE_OK &&
 ```
 
 `nepdate_diff_days` stores the signed number of days from `a` to `b`, so it is `b - a`: positive
-when `b` is later. This is the direction of `days_between` in `shared/spec/ALGORITHM.md`, the
+when `b` is later. This is the direction of `days_between` in [ALGORITHM.md](https://github.com/sanamhub/nepdate/blob/main/spec/ALGORITHM.md), the
 opposite of the C# `Subtract`, which returns `this - other`. The two directions are never
-interchangeable (`shared/spec/PARITY.md`, D-07); C has no operator overloading, so this one
+interchangeable ([PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md)); C has no operator overloading, so this one
 function is the whole difference surface.
 
-`nepdate_diff` stores the calendar breakdown of `shared/spec/ALGORITHM.md` section 8a: `sign` is -1
+`nepdate_diff` stores the calendar breakdown of [ALGORITHM.md](https://github.com/sanamhub/nepdate/blob/main/spec/ALGORITHM.md) section 8a: `sign` is -1
 when `b` is earlier and 1 otherwise, and `years`, `months` and `days` are magnitudes. Two equal dates
 give sign 1 and zeroes.
 
@@ -494,13 +494,13 @@ the returned length can write the text without a second allocation.
 `NEPDATE_NEPALI` selects Devanagari digits and the Nepali names; any other language is English. A
 `nepdate_date` no function made returns 0 and writes nothing.
 
-`nepdate_format` follows `shared/spec/FORMATTING.md` section 5. `NULL`, `""`, `"G"`, `"g"` and
+`nepdate_format` follows [FORMATTING.md](https://github.com/sanamhub/nepdate/blob/main/spec/FORMATTING.md) section 5. `NULL`, `""`, `"G"`, `"g"` and
 `"d"` give the default display `2081/04/15`, `"D"` the long format, and `"s"` the interchange form
 `2081-04-15` (which `nepdate_format_iso` writes without a pattern). Any other pattern is scanned for
 `yyyy`, `yy`, `MMMM`, `MMM`, `MM`, `M`, `dd`, `d`, `'...'` and a backslash that escapes the next
 character; a backslash at the very end of the pattern writes a backslash; other bytes are copied.
 `MMM` uses the short English month name and the full Nepali one, and its Ashad and Ashoj forms are
-`Asa` and `Aso` (`shared/spec/PARITY.md`, D-04).
+`Asa` and `Aso` ([PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md)).
 
 ```c
 nepdate_date date;
@@ -530,7 +530,7 @@ nepdate_format_short(date, NEPDATE_YMD, NEPDATE_SEP_SLASH, true, NEPDATE_NEPALI,
 `nepdate_format_long` writes `[<weekday>, ]<month> <day>[, <year>]`; its `options` select the
 weekday, the year and the padded day. C# defaults are no weekday, the year and the padded day.
 `ToUnicodeString` and `ToLongDateUnicodeString` are not separate functions here: the same two
-functions with `NEPDATE_NEPALI` give the Devanagari text (`shared/spec/PARITY.md`, D-15).
+functions with `NEPDATE_NEPALI` give the Devanagari text ([PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md)).
 
 ```c
 nepdate_date date;
@@ -553,13 +553,13 @@ is checked after `out`, and either may not be `NULL` (`NEPDATE_E_NULL`); empty i
 pointer with `len` 0. There is no separate `TryParse`: the status return is the non-throwing form,
 and the out object is unchanged on failure.
 
-`nepdate_parse` accepts exactly year, month and day in that order (`shared/spec/PARSING.md` section
+`nepdate_parse` accepts exactly year, month and day in that order ([PARSING.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARSING.md) section
 1): groups of 1 to 4 ASCII or Devanagari digits, separated by `-`, `/`, `.`, `_`, backslash, space,
 `|` or the danda `।`. Leading, trailing and repeated separators are ignored. It returns
 `NEPDATE_E_INVALID_CHARACTER`, `NEPDATE_E_WRONG_GROUP_COUNT` or `NEPDATE_E_NUMBER_TOO_LONG`, then
 validates the date and returns `NEPDATE_E_OUT_OF_RANGE`, `NEPDATE_E_INVALID_MONTH` or
 `NEPDATE_E_INVALID_DAY`. The C# constructor with `autoAdjust` and the parser overload that takes it
-are not ported; the heuristics have no single answer (`shared/spec/PARITY.md`, D-05 and D-06).
+are not ported; the heuristics have no single answer ([PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md)).
 
 ```c
 nepdate_date date;
@@ -573,7 +573,7 @@ if (nepdate_parse(text, sizeof text - 1, &date) == NEPDATE_OK) {
 and the words `गते` and `मिति`, maps Devanagari digits, accepts a month name with two numbers in any
 order, or three numbers as `Y M D` when the first has four digits and `D M Y` when the last does. It
 returns `NEPDATE_E_AMBIGUOUS` or `NEPDATE_E_UNRECOGNIZED` for the rest, and a two-digit year is
-never expanded (D-06).
+never expanded.
 
 ```c
 nepdate_date date;
@@ -634,7 +634,7 @@ nepdate_status nepdate_range_equal(nepdate_range a, nepdate_range b, bool *out);
 A range is the inclusive span from `start` to `end`. `nepdate_range_make` accepts two valid dates
 with `end` not before `start`; a reversed pair returns `NEPDATE_E_OUT_OF_RANGE`, because a range is
 never empty. C# can build an empty range because its struct cannot refuse the constructor; here an
-invalid range is simply not representable (`shared/spec/PARITY.md`, D-01). A range of one day is
+invalid range is simply not representable ([PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md)). A range of one day is
 `nepdate_range_make(date, date)`.
 
 ```c
@@ -662,7 +662,7 @@ nepdate_range_current_month(345, 1722364200, &range); /* 2081-04-01 to 2081-04-3
 true when the two share a day. `is_adjacent_to` is true when one starts the day after the other
 ends; it is false when the day after the earlier range is past 2199-12-30, or the day before the
 later one is before 1901-01-01, so a valid range never fails on that test
-(`shared/spec/PARITY.md`, D-16).
+([PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md)).
 
 `nepdate_range_intersect` stores the days in both ranges, and returns `NEPDATE_E_NO_OVERLAP` when
 they share none: the port has no empty range to return. `nepdate_range_union` stores the smallest
@@ -695,7 +695,7 @@ nepdate_range_except(work, holiday, parts, &pieces); /* pieces is 2 */
 `nepdate_range_split_by_fiscal_quarter` one per fiscal quarter. The first and last piece are clipped
 to the range ends, so the pieces are contiguous and together are the range. `out` holds up to
 `capacity` pieces and `*written` is how many there are, so a capacity below that truncates the
-output. Neither steps past 2199-12-30: the last piece ends at the range end (D-16).
+output. Neither steps past 2199-12-30: the last piece ends at the range end.
 
 ```c
 nepdate_range range;
@@ -774,11 +774,11 @@ and `nepdate_fiscal_year_end` store its first and last days; either can be `NEPD
 at the ends of the supported span (start of 1900, end of 2199).
 
 Q1 is Shrawan to Ashoj, Q2 Kartik to Poush, Q3 Magh to Chaitra, and Q4 Baishakh to Ashad of the next
-year (`shared/spec/ALGORITHM.md` section 8b). `nepdate_quarter_of` stores 1 to 4. The quarter
+year ([ALGORITHM.md](https://github.com/sanamhub/nepdate/blob/main/spec/ALGORITHM.md) section 8b). `nepdate_quarter_of` stores 1 to 4. The quarter
 functions return `NEPDATE_E_OUT_OF_RANGE` for a quarter outside 1 to 4 or a first or last day outside
 the supported range. C# also has instance methods with a `yearOffset` and static helpers that take
 a calendar year and a month; this port uses the fiscal year as a value and two calls for a pair,
-which is `shared/spec/PARITY.md` D-08.
+as [PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md) records.
 
 ```c
 nepdate_date date;
@@ -814,7 +814,7 @@ the out object unchanged on error.
 
 The patro library is a separate package and target, `nepdate-c::patro`, with header
 `<nepdate_patro.h>` and pkg-config name `nepdate-c-patro`. It depends on the core; the core never
-depends on it (hub ADR-0004). Its data covers BS 2077-01-01 to 2084-08-20.
+depends on it. Its data covers BS 2077-01-01 to 2084-08-20.
 
 ```c
 typedef struct nepdate_patro_name {
@@ -846,7 +846,7 @@ no holiday and no events. It returns `NEPDATE_E_NULL` or `NEPDATE_E_INVALID_DATE
 `*out` unchanged on error.
 
 `nepdate_patro_coverage` returns the range the generated tables cover, the `first_day` to `last_day`
-range of `shared/spec/vectors/patro-summary.json`, and can't fail.
+range of the patro data, and can't fail.
 
 `nepdate_patro_public_holidays` writes the public holiday dates in ascending order and returns how
 many there are, the summary's `holidays` count. It writes at most `capacity` dates; `dates` `NULL`
@@ -886,7 +886,7 @@ The first column is the member of the C# package, as the hub's `spec/API.md` wri
 | `static readonly NepaliDate MinValue`, `MaxValue` | `NEPDATE_MIN`, `NEPDATE_MAX` |
 | `NepaliDate MonthEndDate()` | `nepdate_last_day_of_month` |
 | `void Deconstruct(out int, out int, out int)` | `nepdate_to_bs` |
-| `bool IsLeapYear()` | `nepdate_year_length` (D-12) |
+| `bool IsLeapYear()` | `nepdate_year_length` |
 | `bool IsToday()`, `IsYesterday()`, `IsTomorrow()` | `nepdate_is_today`, `nepdate_is_yesterday`, `nepdate_is_tomorrow` |
 | `int CompareTo(NepaliDate)` | `nepdate_compare` |
 | `bool Equals(NepaliDate)`, `operator ==`, `!=`, `<`, `<=`, `>`, `>=` | `nepdate_compare` |
@@ -919,7 +919,7 @@ The first column is the member of the C# package, as the hub's `spec/API.md` wri
 | `readonly struct NepaliDateRange` | `nepdate_range` |
 | `NepaliDateRange(NepaliDate, NepaliDate)` | `nepdate_range_make` |
 | `NepaliDate Start`, `NepaliDate End` | `range.start`, `range.end` |
-| `bool IsEmpty` | no member: a range is never empty (D-01) |
+| `bool IsEmpty` | no member: a range is never empty |
 | `int Length` | `nepdate_range_length` |
 | `static NepaliDateRange SingleDay(NepaliDate)` | `nepdate_range_make(date, date)` |
 | `static NepaliDateRange FromDayCount(NepaliDate, int)` | `nepdate_range_from_day_count` |

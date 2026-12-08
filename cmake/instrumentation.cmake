@@ -1,4 +1,4 @@
-# Build modes for the presets asan-ubsan, msan, fuzz, coverage and analyzer (ADR-0004). They apply to the
+# Build modes for the presets asan-ubsan, msan, fuzz, coverage and analyzer. They apply to the
 # library, tests and tools of this build tree only: the link options are BUILD_INTERFACE, so an
 # installed package never carries them.
 
