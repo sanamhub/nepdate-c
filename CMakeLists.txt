@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.25...4.1)
 
 project(nepdate-c VERSION 1.0.0 LANGUAGES C)
 
-# The regenerate command is `cmake --build <dir> --target codegen` (ADR-0001). CMake 3.31 and later
+# The regenerate command is `cmake --build <dir> --target codegen`. CMake 3.31 and later
 # reserve that target name for their own CODEGEN commands unless this policy is OLD.
 if(POLICY CMP0171)
     cmake_policy(SET CMP0171 OLD)
@@ -20,7 +20,7 @@ option(NEPDATE_C_BUILD_PATRO "Build the nepdate-c::patro library" ON)
 option(NEPDATE_C_WITH_TM "Build the struct tm bridge (needs <time.h>)" ON)
 option(NEPDATE_C_BUILD_TOOLS "Build tools/codegen" OFF)
 option(NEPDATE_C_BUILD_BENCH "Build the benchmark harness (never installed)" OFF)
-option(NEPDATE_C_CXX_HEADERS "Compile the public headers as C++ too (ADR-0001)" OFF)
+option(NEPDATE_C_CXX_HEADERS "Compile the public headers as C++ too" OFF)
 
 if(NEPDATE_C_CXX_HEADERS)
     enable_language(CXX)

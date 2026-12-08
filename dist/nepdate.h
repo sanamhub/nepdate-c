@@ -15,7 +15,7 @@
 #define NEPDATE_C_WITH_TM 1
 #endif
 
-/* Exported functions carry NEPDATE_API (ADR-0002). A Windows DLL needs dllexport while it is built
+/* Exported functions carry NEPDATE_API. A Windows DLL needs dllexport while it is built
  * and dllimport in its users; the CMake target defines NEPDATE_STATIC for a static library, and a
  * project that compiles the sources itself defines it too. */
 #if defined(_WIN32) || defined(__CYGWIN__)
@@ -64,7 +64,7 @@ typedef enum nepdate_status {
     NEPDATE_E_INVALID_DAY = 3,
     /* An AD year, month and day that is not a date of the proleptic Gregorian calendar. */
     NEPDATE_E_INVALID_GREGORIAN = 4,
-    /* Parse errors (shared/spec/PARSING.md section 4). */
+    /* Parse errors. */
     NEPDATE_E_INVALID_CHARACTER = 5,
     NEPDATE_E_WRONG_GROUP_COUNT = 6,
     NEPDATE_E_NUMBER_TOO_LONG = 7,
@@ -81,8 +81,8 @@ typedef enum nepdate_status {
 
 /* A Bikram Sambat date, 4 bytes, passed by value. Make one with nepdate_from_bs or
  * nepdate_from_ad and read it with nepdate_to_bs. `value` is reserved: do not read or write it,
- * and do not build a date from it. It is 1 plus the number of days since BS 1901-01-01
- * (ADR-0006), so a zero-initialised nepdate_date is not a date. Every function that takes a
+ * and do not build a date from it. It is 1 plus the number of days since BS 1901-01-01,
+ * so a zero-initialised nepdate_date is not a date. Every function that takes a
  * nepdate_date accepts any value and returns NEPDATE_E_INVALID_DATE for one it can't have made. */
 typedef struct nepdate_date {
     int32_t value;

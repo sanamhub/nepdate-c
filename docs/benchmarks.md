@@ -1,7 +1,7 @@
 # Benchmarks (C)
 
 Time and allocation of the C library on operations B1 to B8 of
-[`shared/spec/BENCHMARK.md`](../shared/spec/BENCHMARK.md), measured with the harness in
+the hub's [benchmark protocol](../shared/spec/BENCHMARK.md), measured with the harness in
 [`bench/`](../bench/). C has no mature competitor that passes [`docs/competitors.md`](competitors.md),
 so this run reports this port only.
 
@@ -63,7 +63,7 @@ slower (6.05 and 9.14 ns then). The source did not change; the MSVC compiler did
 
 ## Notes
 
-- The answers of every operation are compared with `bench/golden.h` before the first sample. A
+- The answers of every operation are compared with answers recorded from C# NepDate before the first sample. A
   wrong answer ends the process, so a broken build cannot publish a number.
 - The harness reads `QueryPerformanceCounter` on Windows and `clock_gettime(CLOCK_MONOTONIC)`
   elsewhere.
