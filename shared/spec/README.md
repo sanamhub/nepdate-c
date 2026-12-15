@@ -18,7 +18,7 @@ Zig) needs. Each port vendors this directory and `data/` into its own `shared/` 
 | `vectors/year-length.tsv` | yes | the length of every BS year, 364 to 367 (reference vector, D-12) |
 | `vectors/patro-summary.json` | yes | patro counts every port reads: coverage, tithi, holidays, events, names |
 | `vectors/parse.tsv` | yes | strict + lenient parser expectations |
-| `vectors/csharp-golden/*.tsv` | parity | recorded output of C# NepDate 2.0.7 (`PARITY.md`), including `day-diff`, `ymd-int`, `bulk`, `serialization`, `format-matrix`, `ranges` and the `range-*` files |
+| `vectors/csharp-golden/*.tsv` | parity | recorded output of C# NepDate 2.1.0 (`PARITY.md`), including `day-diff`, `ymd-int`, `bulk`, `serialization`, `format-matrix`, `ranges` and the `range-*` files |
 | `reference/verify_vectors.py` | reference | executable version of the specs; run it after any spec/data change |
 
 `year-length.tsv` is the one reference vector among the new API rows: C# has no year-length API,
