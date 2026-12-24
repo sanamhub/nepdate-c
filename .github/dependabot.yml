@@ -10,3 +10,7 @@ updates:
     open-pull-requests-limit: 5
     cooldown:
       default-days: 14
+    groups:
+      # init, analyze and upload-sarif must run at one version, so they move in one PR.
+      codeql:
+        patterns: ["github/codeql-action*"]
