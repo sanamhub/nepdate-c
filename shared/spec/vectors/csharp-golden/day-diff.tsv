@@ -1,4 +1,4 @@
-# C# NepDate 2.0.7 day difference, in both directions. D-07: the port's named
+# C# NepDate 2.1.0 day difference, in both directions. D-07: the port's named
 # days_until(other) is other - this; the operator keeps C# this - other.
 a	b	days_until	operator_minus	note
 1901-01-01	1901-01-01	0	0	D-07
